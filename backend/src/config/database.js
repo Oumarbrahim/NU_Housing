@@ -32,7 +32,7 @@ const pool = new Pool({
   connectionTimeoutMillis: 5_000,          // fail fast if DB is unreachable
   statement_timeout:      IS_PROD ? 10000 : 30000, // Prevent any single query from running indefinitely (10s in prod, 30s in dev)
 
-  // SSL for hosted PostgreSQL (Supabase / Render / Railway)
+  // SSL for hosted PostgreSQL
   ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false,
 });
 

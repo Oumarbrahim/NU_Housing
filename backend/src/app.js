@@ -36,7 +36,7 @@ const { apiLimiter }      = require('./middleware/rateLimiter');
 const { ping, query }     = require('./config/database');
 
 const app  = express();
-app.set('trust proxy', 1); // Enable trusting reverse proxies (Railway, Vercel)
+app.set('trust proxy', 1); // Enable trusting reverse proxies
 const PORT = process.env.PORT || 5000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 

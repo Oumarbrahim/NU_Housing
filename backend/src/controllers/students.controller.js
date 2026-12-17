@@ -49,7 +49,7 @@ const sanitize = (obj) => {
 const saveBase64Image = (base64Str) => {
   if (!base64Str || !base64Str.startsWith('data:image/')) return null;
   // Return the Base64 Data URL directly to be stored in the DB.
-  // This guarantees 100% persistence on cloud hosting (like Railway) with ephemeral disks.
+  // This guarantees 100% persistence on cloud hosting with ephemeral disks.
   return base64Str;
 };
 
