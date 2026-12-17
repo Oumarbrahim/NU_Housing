@@ -969,7 +969,7 @@ const normalizeArabicDigits = (str) => {
                   إيصال سداد تجديد السكن (الفصل الجديد)
                 </h4>
                 <p style={{ margin: '0 0 1rem 0', fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
-                  إيصال السداد البنكي المرفوع من قِبل الطالب عبر بوت التيليجرام لتجديد الإقامة وتحديد رغبة نوع الغرفة.
+                  إيصال السداد البنكي المرفوع من قِبل الطالب لتجديد الإقامة وتحديد رغبة نوع الغرفة.
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', marginBottom: '1.25rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
@@ -1126,7 +1126,7 @@ const normalizeArabicDigits = (str) => {
                     borderRadius: '8px',
                     border: '1px dashed rgba(255,255,255,0.1)'
                   }}>
-                    يتم رفع الإيصال آلياً من الطالب عبر التيليجرام خلال فترة التجديد المفتوحة
+                    يتم رفع الإيصال من الطالب خلال فترة التجديد المفتوحة
                   </div>
                 )}
               </div>

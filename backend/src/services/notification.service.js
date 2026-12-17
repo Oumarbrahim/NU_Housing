@@ -6,14 +6,10 @@
  * 
  * Channels:
  * 1. In-App Notifications (stored in tbl_notifications)
- * 2. Telegram Bot Notifications (NU_Housing_bot)
  * ─────────────────────────────────────────────────
  */
 
 const { query } = require('../config/database');
-
-const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_TOKEN || '8992782803:AAFWgnxhhCmlHOSsw8kg_DWqJw7K9XCqzuk';
-const DEFAULT_ADMIN_CHAT_ID = process.env.TELEGRAM_ADMIN_CHAT_ID || process.env.ADMIN_CHAT_ID || '8467994207';
 
 /**
  * Format time in Arabic format (e.g. "08:35 ص" / "04:15 م")
@@ -71,73 +67,6 @@ const getRoleLabel = (role) => {
       return 'مدير السكن';
     default:
       return role || 'عضو كادر';
-  }
-};
-
-/**
- * Get all recipient chat IDs for Manager & General Supervisor
- */
-const getRecipientChatIds = async () => {
-  const chatIds = new Set();
-  if (DEFAULT_ADMIN_CHAT_ID) {
-    chatIds.add(String(DEFAULT_ADMIN_CHAT_ID).trim());
-  }
-
-  try {
-    // Check users table for registered telegram_chat_id
-    const { rows: uRows } = await query(
-      `SELECT telegram_chat_id FROM tbl_users 
-       WHERE role IN ('Dorm_Manager', 'General_Supervisor', 'Supervisor')
-         AND telegram_chat_id IS NOT NULL AND telegram_chat_id != ''`
-    );
-    for (const r of uRows) {
-      if (r.telegram_chat_id) {
-        chatIds.add(String(r.telegram_chat_id).trim());
-      }
-    }
-
-    // Check settings table if configured
-    const { rows: sRows } = await query(
-      `SELECT setting_value FROM tbl_settings WHERE setting_key = 'telegram_attendance_chats'`
-    );
-    if (sRows.length > 0 && sRows[0].setting_value) {
-      const extraIds = String(sRows[0].setting_value).split(/[,; ]+/);
-      for (const id of extraIds) {
-        if (id.trim()) chatIds.add(id.trim());
-      }
-    }
-  } catch (err) {
-    console.error('[NotificationService] Error reading recipient chat IDs:', err.message);
-  }
-
-  return Array.from(chatIds);
-};
-
-/**
- * Send Telegram message
- */
-const sendTelegramMessage = async (text) => {
-  if (!BOT_TOKEN) return;
-
-  try {
-    const chatIds = await getRecipientChatIds();
-    for (const chatId of chatIds) {
-      try {
-        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: chatId,
-            text,
-            parse_mode: 'Markdown'
-          })
-        });
-      } catch (err) {
-        console.error(`[NotificationService] Failed to send Telegram alert to ${chatId}:`, err.message);
-      }
-    }
-  } catch (err) {
-    console.error('[NotificationService] Telegram notify failed:', err.message);
   }
 };
 
@@ -262,7 +191,6 @@ const notifyBulkTeamAttendance = async ({
 module.exports = {
   notifyAttendanceEvent,
   notifyBulkTeamAttendance,
-  sendTelegramMessage,
   saveInAppNotification,
   formatArabicTime,
   formatArabicDate,

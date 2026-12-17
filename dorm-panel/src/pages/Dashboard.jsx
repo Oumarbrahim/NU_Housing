@@ -786,7 +786,7 @@ const Dashboard = () => {
                     <Bell size={20} />
                   </div>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'white' }}>إشعارات الصيانة (Telegram)</h3>
+                    <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'white' }}>إشعارات الصيانة</h3>
                     <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>بلاغات الطلاب النشطة</span>
                   </div>
                 </div>
@@ -802,7 +802,7 @@ const Dashboard = () => {
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', gap: '0.8rem', color: 'var(--text-muted)', textAlign: 'center', padding: '2rem 0' }}>
                     <Sparkles size={36} color="var(--accent-success)" style={{ opacity: 0.7 }} />
                     <span style={{ fontSize: '0.95rem', fontWeight: 'bold', color: 'var(--text-secondary)' }}>لا توجد بلاغات معلقة من الطلاب</span>
-                    <span style={{ fontSize: '0.8rem' }}>سيتم عرض أي طلبات يتم تقديمها عبر Telegram هنا فوراً.</span>
+                    <span style={{ fontSize: '0.8rem' }}>سيتم عرض أي طلبات صيانة جديدة هنا فوراً.</span>
                   </div>
                 ) : (
                   complaints.map(item => {
