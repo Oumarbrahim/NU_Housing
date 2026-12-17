@@ -1,0 +1,14 @@
+.git
+.github
+.agents
+.gemini
+node_modules
+*/node_modules
+backend/
+dorm-panel/
+.env
+.env.*
+*.log
+__pycache__/
+*.pyc
+scratch/

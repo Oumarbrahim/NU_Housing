@@ -1,0 +1,66 @@
+{
+  "name": "نظام إدارة السكن الطلابي - جامعة نجران (Smart Dormitory PWA)",
+  "short_name": "سكن نجران",
+  "description": "المنظومة الذكية الشاملة لإدارة وحراسات السكن الطلابي بجامعة نجران",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["management", "education", "utilities", "security"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/maskable-icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/maskable-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "لوحة التحكم الرئيسية",
+      "short_name": "الرئيسية",
+      "url": "/",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "إدارة بيانات الطلاب",
+      "short_name": "الطلاب",
+      "url": "/students",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "الكادر والفرق والدوام",
+      "short_name": "الكادر",
+      "url": "/supervisors",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "تطبيق البوابة والحراسات",
+      "short_name": "البوابة",
+      "url": "/scanner",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}

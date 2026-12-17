@@ -1,0 +1,13 @@
+# Root exclusions
+dormitory-api-source.zip
+project_source_stage/
+archive_project.ps1
+
+# Secrets & Local Configs
+.env
+.env.local
+.env.*.local
+
+# Python files
+__pycache__/
+*.pyc
