@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "nu-housing-portal",
+    "id": "8f4e2a1c-7b3d-4c9a-9e5f-1a2b3c4d5e6f",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "Najran University Housing",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "بوابة إدارة السكن الطلابي بجامعة نجران"
+      },
+      "longDescription": {
+        "default": "نظام متكامل لإدارة السكن الطلابي بجامعة نجران يعمل بالكامل داخل Microsoft 365 SharePoint و SharePoint Lists."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "nu-housing-portal Feature",
+        "description": "The feature that activates elements of the nu-housing-portal solution.",
+        "id": "2c7d9b4e-5a1f-4e8c-8b3d-6f7a8b9c0d1e",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/nu-housing-portal.sppkg"
+  }
+}

@@ -1,13 +1,21 @@
-# Root exclusions
-dormitory-api-source.zip
-project_source_stage/
-archive_project.ps1
+# SPFx build outputs
+dist/
+lib/
+lib-commonjs/
+temp/
+release/
+sharepoint/
+*.sppkg
 
-# Secrets & Local Configs
+# Dependencies & caches
+node_modules/
+.npm/
+*.log
+
+# Local environment & editor files
 .env
 .env.local
 .env.*.local
-
-# Python files
-__pycache__/
-*.pyc
+.vscode/
+.DS_Store
+Thumbs.db

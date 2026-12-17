@@ -1,0 +1,36 @@
+name: Build SPFx Package (.sppkg)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-sppkg:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS (SPFx 1.21.1)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+
+      - name: Install Dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Bundle SPFx Solution (--ship)
+        run: npx gulp bundle --ship
+
+      - name: Package SPFx Solution (.sppkg)
+        run: npx gulp package-solution --ship
+
+      - name: Upload .sppkg Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nu-housing-portal-sppkg
+          path: sharepoint/solution/nu-housing-portal.sppkg
+          if-no-files-found: error

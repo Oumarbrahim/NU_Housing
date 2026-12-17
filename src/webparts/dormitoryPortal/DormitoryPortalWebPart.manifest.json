@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "4a9c1e3b-6d2f-4b7a-a1c8-9e0f1a2b3c4d",
+  "alias": "DormitoryPortalWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportsFullBleed": true,
+  "supportedHosts": [
+    "SharePointWebPart",
+    "SharePointFullPage",
+    "TeamsPersonalApp",
+    "TeamsTab"
+  ],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "Najran University"
+      },
+      "title": {
+        "default": "DormitoryPortal"
+      },
+      "description": {
+        "default": "بوابة إدارة السكن الطلابي بجامعة نجران (إدارة، مشرفين، حراس، طلاب)"
+      },
+      "officeFabricIconFontName": "HomeSolid",
+      "properties": {
+        "portalTitle": "بوابة السكن الطلابي — جامعة نجران",
+        "maleDormLat": "17.6305",
+        "maleDormLng": "44.5315",
+        "femaleDormLat": "17.6245",
+        "femaleDormLng": "44.5280",
+        "allowedRadiusMeters": "500"
+      }
+    }
+  ]
+}
