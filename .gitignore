@@ -16,6 +16,7 @@ node_modules/
 .env
 .env.local
 .env.*.local
+export_data/
 .vscode/
 .DS_Store
 Thumbs.db
